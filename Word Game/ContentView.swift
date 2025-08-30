@@ -8,14 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var stage = 0
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        if stage == 0 {
+            HomePage(stage:$stage)
         }
-        .padding()
+        else if stage == 1{
+            WordGame(stage:$stage)
+        }
+        else if stage == 2{
+            AboutPage(stage: $stage)
+        }
     }
 }
 
